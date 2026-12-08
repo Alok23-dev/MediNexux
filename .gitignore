@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Large Raw Datasets & Uploads (generated/downloaded locally)
+ml/data/raw/*.csv
+ml/data/raw/*.data
+ml/data/processed/*.parquet
+ml/data/processed/*.csv
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Archives & SQLite DB
+Multi_Disease.zip
+*.db
+*.sqlite3
+ml/artifacts/biobert_cache/

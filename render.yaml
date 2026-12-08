@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: mednexus-medical-platform
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:///./multi_disease.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: '["*"]'
+      - key: MODEL_ARTIFACTS_DIR
+        value: ml/artifacts/models
+      - key: METRICS_ARTIFACTS_DIR
+        value: ml/artifacts/metrics
+      - key: BIOBERT_MODEL_NAME
+        value: dmis-lab/biobert-base-cased-v1.2
+      - key: USE_BIOBERT_CACHE
+        value: "true"

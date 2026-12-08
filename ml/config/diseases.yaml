@@ -1,0 +1,63 @@
+# Extensible Disease Module Registry
+# Each disease maintains isolated dataset, preprocessing, model artifacts, and clinical feature schemas.
+
+diseases:
+  diabetes:
+    display_name: "Diabetes Prediction"
+    dataset_name: "Pima Indians Diabetes Dataset"
+    raw_file: "ml/data/raw/diabetes.csv"
+    target_column: "Outcome"
+    positive_label: 1
+    model_artifact: "ml/artifacts/models/diabetes_best.joblib"
+    preprocessor_artifact: "ml/artifacts/models/diabetes_preprocessor.joblib"
+    metrics_artifact: "ml/artifacts/metrics/diabetes_evaluation.json"
+    supported_modalities: ["structured", "multimodal"]
+    notes: "Cohort restricted to females of Pima Indian heritage aged >= 21; physiological zeros require NaN conversion."
+
+  heart_disease:
+    display_name: "Heart Disease Prediction"
+    dataset_name: "UCI Heart Disease Dataset (Cleveland)"
+    raw_file: "ml/data/raw/heart_disease.csv"
+    target_column: "target"
+    positive_label: 1
+    model_artifact: "ml/artifacts/models/heart_disease_best.joblib"
+    preprocessor_artifact: "ml/artifacts/models/heart_disease_preprocessor.joblib"
+    metrics_artifact: "ml/artifacts/metrics/heart_disease_evaluation.json"
+    supported_modalities: ["structured", "multimodal"]
+    notes: "Raw UCI num severity (0..4) binarized to 0 (absent) vs 1 (present)."
+
+  stroke:
+    display_name: "Stroke Risk Prediction"
+    dataset_name: "Stroke Prediction Dataset"
+    raw_file: "ml/data/raw/stroke.csv"
+    target_column: "stroke"
+    positive_label: 1
+    model_artifact: "ml/artifacts/models/stroke_best.joblib"
+    preprocessor_artifact: "ml/artifacts/models/stroke_preprocessor.joblib"
+    metrics_artifact: "ml/artifacts/metrics/stroke_evaluation.json"
+    supported_modalities: ["structured", "multimodal"]
+    notes: "Highly imbalanced target; identifier column 'id' must be dropped and BMI 'N/A' parsed as NaN."
+
+  liver_disease:
+    display_name: "Liver Disease Prediction"
+    dataset_name: "Indian Liver Patient Dataset (ILPD)"
+    raw_file: "ml/data/raw/liver_disease.csv"
+    target_column: "target"
+    positive_label: 1
+    model_artifact: "ml/artifacts/models/liver_disease_best.joblib"
+    preprocessor_artifact: "ml/artifacts/models/liver_disease_preprocessor.joblib"
+    metrics_artifact: "ml/artifacts/metrics/liver_disease_evaluation.json"
+    supported_modalities: ["structured", "multimodal"]
+    notes: "Raw UCI label (1=liver patient, 2=non-patient) normalized to 1/0."
+
+  kidney_disease:
+    display_name: "Chronic Kidney Disease Prediction"
+    dataset_name: "UCI Chronic Kidney Disease Dataset"
+    raw_file: "ml/data/raw/kidney_disease.csv"
+    target_column: "target"
+    positive_label: 1
+    model_artifact: "ml/artifacts/models/kidney_disease_best.joblib"
+    preprocessor_artifact: "ml/artifacts/models/kidney_disease_preprocessor.joblib"
+    metrics_artifact: "ml/artifacts/metrics/kidney_disease_evaluation.json"
+    supported_modalities: ["structured", "multimodal"]
+    notes: "Contains whitespace/tab artifacts, '?' missing markers, and string-encoded numeric lab values."

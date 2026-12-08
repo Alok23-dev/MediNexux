@@ -1,0 +1,10 @@
+{
+  "name": "multi-disease-xai-platform",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "backend": ".\\.venv\\Scripts\\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000",
+    "frontend": "npm --prefix frontend run dev",
+    "dev": "start \"MedAI Backend (FastAPI)\" cmd /k \".\\.venv\\Scripts\\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000\" && npm --prefix frontend run dev"
+  }
+}

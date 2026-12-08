@@ -1,0 +1,1060 @@
+{
+  "diabetes": {
+    "disease_key": "diabetes",
+    "display_name": "Diabetes Prediction",
+    "dataset_name": "Pima Indians Diabetes Dataset",
+    "rows": 768,
+    "feature_count": 8,
+    "numeric_columns": [
+      "preg",
+      "plas",
+      "pres",
+      "skin",
+      "insu",
+      "mass",
+      "pedi",
+      "age"
+    ],
+    "categorical_columns": [],
+    "target_column": "Outcome",
+    "class_counts": {
+      "negative_0": 500,
+      "positive_1": 268
+    },
+    "positive_rate_pct": 34.9,
+    "imbalance_ratio": 1.87,
+    "missing_values": {},
+    "physiological_zero_counts": {
+      "plas": 5,
+      "pres": 35,
+      "skin": 227,
+      "insu": 374,
+      "mass": 11
+    },
+    "duplicate_rows": 0,
+    "numeric_statistics": {
+      "preg": {
+        "count_valid": 768,
+        "mean": 3.845,
+        "std": 3.37,
+        "min": 0.0,
+        "q25": 1.0,
+        "median": 3.0,
+        "q75": 6.0,
+        "max": 17.0,
+        "skewness": 0.902,
+        "iqr_outliers_1_5x": 4
+      },
+      "plas": {
+        "count_valid": 763,
+        "mean": 121.687,
+        "std": 30.536,
+        "min": 44.0,
+        "q25": 99.0,
+        "median": 117.0,
+        "q75": 141.0,
+        "max": 199.0,
+        "skewness": 0.531,
+        "iqr_outliers_1_5x": 0
+      },
+      "pres": {
+        "count_valid": 733,
+        "mean": 72.405,
+        "std": 12.382,
+        "min": 24.0,
+        "q25": 64.0,
+        "median": 72.0,
+        "q75": 80.0,
+        "max": 122.0,
+        "skewness": 0.134,
+        "iqr_outliers_1_5x": 14
+      },
+      "skin": {
+        "count_valid": 541,
+        "mean": 29.153,
+        "std": 10.477,
+        "min": 7.0,
+        "q25": 22.0,
+        "median": 29.0,
+        "q75": 36.0,
+        "max": 99.0,
+        "skewness": 0.691,
+        "iqr_outliers_1_5x": 3
+      },
+      "insu": {
+        "count_valid": 394,
+        "mean": 155.548,
+        "std": 118.776,
+        "min": 14.0,
+        "q25": 76.25,
+        "median": 125.0,
+        "q75": 190.0,
+        "max": 846.0,
+        "skewness": 2.166,
+        "iqr_outliers_1_5x": 24
+      },
+      "mass": {
+        "count_valid": 757,
+        "mean": 32.457,
+        "std": 6.925,
+        "min": 18.2,
+        "q25": 27.5,
+        "median": 32.3,
+        "q75": 36.6,
+        "max": 67.1,
+        "skewness": 0.594,
+        "iqr_outliers_1_5x": 8
+      },
+      "pedi": {
+        "count_valid": 768,
+        "mean": 0.472,
+        "std": 0.331,
+        "min": 0.078,
+        "q25": 0.244,
+        "median": 0.372,
+        "q75": 0.626,
+        "max": 2.42,
+        "skewness": 1.92,
+        "iqr_outliers_1_5x": 29
+      },
+      "age": {
+        "count_valid": 768,
+        "mean": 33.241,
+        "std": 11.76,
+        "min": 21.0,
+        "q25": 24.0,
+        "median": 29.0,
+        "q75": 41.0,
+        "max": 81.0,
+        "skewness": 1.13,
+        "iqr_outliers_1_5x": 9
+      }
+    },
+    "categorical_summary": {},
+    "plots": {
+      "class_distribution": "ml/artifacts/eda_reports/diabetes/class_distribution.png",
+      "missing_values": "ml/artifacts/eda_reports/diabetes/missing_values.png",
+      "correlation_heatmap": "ml/artifacts/eda_reports/diabetes/correlation_heatmap.png",
+      "feature_distributions": "ml/artifacts/eda_reports/diabetes/feature_distributions.png",
+      "outlier_boxplots": "ml/artifacts/eda_reports/diabetes/outlier_boxplots.png"
+    }
+  },
+  "heart_disease": {
+    "disease_key": "heart_disease",
+    "display_name": "Heart Disease Prediction",
+    "dataset_name": "UCI Heart Disease Dataset (Cleveland)",
+    "rows": 303,
+    "feature_count": 13,
+    "numeric_columns": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "categorical_columns": [],
+    "target_column": "target",
+    "class_counts": {
+      "negative_0": 164,
+      "positive_1": 139
+    },
+    "positive_rate_pct": 45.87,
+    "imbalance_ratio": 1.18,
+    "missing_values": {
+      "ca": 4,
+      "thal": 2
+    },
+    "physiological_zero_counts": {},
+    "duplicate_rows": 0,
+    "numeric_statistics": {
+      "age": {
+        "count_valid": 303,
+        "mean": 54.439,
+        "std": 9.039,
+        "min": 29.0,
+        "q25": 48.0,
+        "median": 56.0,
+        "q75": 61.0,
+        "max": 77.0,
+        "skewness": -0.209,
+        "iqr_outliers_1_5x": 0
+      },
+      "sex": {
+        "count_valid": 303,
+        "mean": 0.68,
+        "std": 0.467,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 1.0,
+        "skewness": -0.775,
+        "iqr_outliers_1_5x": 0
+      },
+      "cp": {
+        "count_valid": 303,
+        "mean": 3.158,
+        "std": 0.96,
+        "min": 1.0,
+        "q25": 3.0,
+        "median": 3.0,
+        "q75": 4.0,
+        "max": 4.0,
+        "skewness": -0.842,
+        "iqr_outliers_1_5x": 23
+      },
+      "trestbps": {
+        "count_valid": 303,
+        "mean": 131.69,
+        "std": 17.6,
+        "min": 94.0,
+        "q25": 120.0,
+        "median": 130.0,
+        "q75": 140.0,
+        "max": 200.0,
+        "skewness": 0.706,
+        "iqr_outliers_1_5x": 9
+      },
+      "chol": {
+        "count_valid": 303,
+        "mean": 246.693,
+        "std": 51.777,
+        "min": 126.0,
+        "q25": 211.0,
+        "median": 241.0,
+        "q75": 275.0,
+        "max": 564.0,
+        "skewness": 1.136,
+        "iqr_outliers_1_5x": 5
+      },
+      "fbs": {
+        "count_valid": 303,
+        "mean": 0.149,
+        "std": 0.356,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 1.0,
+        "skewness": 1.987,
+        "iqr_outliers_1_5x": 45
+      },
+      "restecg": {
+        "count_valid": 303,
+        "mean": 0.99,
+        "std": 0.995,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 1.0,
+        "q75": 2.0,
+        "max": 2.0,
+        "skewness": 0.02,
+        "iqr_outliers_1_5x": 0
+      },
+      "thalach": {
+        "count_valid": 303,
+        "mean": 149.607,
+        "std": 22.875,
+        "min": 71.0,
+        "q25": 133.5,
+        "median": 153.0,
+        "q75": 166.0,
+        "max": 202.0,
+        "skewness": -0.537,
+        "iqr_outliers_1_5x": 1
+      },
+      "exang": {
+        "count_valid": 303,
+        "mean": 0.327,
+        "std": 0.47,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 1.0,
+        "skewness": 0.743,
+        "iqr_outliers_1_5x": 0
+      },
+      "oldpeak": {
+        "count_valid": 303,
+        "mean": 1.04,
+        "std": 1.161,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.8,
+        "q75": 1.6,
+        "max": 6.2,
+        "skewness": 1.27,
+        "iqr_outliers_1_5x": 5
+      },
+      "slope": {
+        "count_valid": 303,
+        "mean": 1.601,
+        "std": 0.616,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 2.0,
+        "q75": 2.0,
+        "max": 3.0,
+        "skewness": 0.508,
+        "iqr_outliers_1_5x": 0
+      },
+      "ca": {
+        "count_valid": 299,
+        "mean": 0.672,
+        "std": 0.937,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 3.0,
+        "skewness": 1.189,
+        "iqr_outliers_1_5x": 20
+      },
+      "thal": {
+        "count_valid": 301,
+        "mean": 4.734,
+        "std": 1.94,
+        "min": 3.0,
+        "q25": 3.0,
+        "median": 3.0,
+        "q75": 7.0,
+        "max": 7.0,
+        "skewness": 0.244,
+        "iqr_outliers_1_5x": 0
+      }
+    },
+    "categorical_summary": {},
+    "plots": {
+      "class_distribution": "ml/artifacts/eda_reports/heart_disease/class_distribution.png",
+      "missing_values": "ml/artifacts/eda_reports/heart_disease/missing_values.png",
+      "correlation_heatmap": "ml/artifacts/eda_reports/heart_disease/correlation_heatmap.png",
+      "feature_distributions": "ml/artifacts/eda_reports/heart_disease/feature_distributions.png",
+      "outlier_boxplots": "ml/artifacts/eda_reports/heart_disease/outlier_boxplots.png"
+    }
+  },
+  "stroke": {
+    "disease_key": "stroke",
+    "display_name": "Stroke Risk Prediction",
+    "dataset_name": "Stroke Prediction Dataset",
+    "rows": 5110,
+    "feature_count": 10,
+    "numeric_columns": [
+      "age",
+      "hypertension",
+      "heart_disease",
+      "avg_glucose_level",
+      "bmi"
+    ],
+    "categorical_columns": [
+      "gender",
+      "ever_married",
+      "work_type",
+      "Residence_type",
+      "smoking_status"
+    ],
+    "target_column": "stroke",
+    "class_counts": {
+      "negative_0": 4861,
+      "positive_1": 249
+    },
+    "positive_rate_pct": 4.87,
+    "imbalance_ratio": 19.52,
+    "missing_values": {
+      "bmi": 201
+    },
+    "physiological_zero_counts": {},
+    "duplicate_rows": 0,
+    "numeric_statistics": {
+      "age": {
+        "count_valid": 5110,
+        "mean": 43.227,
+        "std": 22.613,
+        "min": 0.08,
+        "q25": 25.0,
+        "median": 45.0,
+        "q75": 61.0,
+        "max": 82.0,
+        "skewness": -0.137,
+        "iqr_outliers_1_5x": 0
+      },
+      "hypertension": {
+        "count_valid": 5110,
+        "mean": 0.097,
+        "std": 0.297,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 1.0,
+        "skewness": 2.715,
+        "iqr_outliers_1_5x": 498
+      },
+      "heart_disease": {
+        "count_valid": 5110,
+        "mean": 0.054,
+        "std": 0.226,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 1.0,
+        "skewness": 3.947,
+        "iqr_outliers_1_5x": 276
+      },
+      "avg_glucose_level": {
+        "count_valid": 5110,
+        "mean": 106.148,
+        "std": 45.284,
+        "min": 55.12,
+        "q25": 77.245,
+        "median": 91.885,
+        "q75": 114.09,
+        "max": 271.74,
+        "skewness": 1.572,
+        "iqr_outliers_1_5x": 627
+      },
+      "bmi": {
+        "count_valid": 4909,
+        "mean": 28.893,
+        "std": 7.854,
+        "min": 10.3,
+        "q25": 23.5,
+        "median": 28.1,
+        "q75": 33.1,
+        "max": 97.6,
+        "skewness": 1.055,
+        "iqr_outliers_1_5x": 110
+      }
+    },
+    "categorical_summary": {
+      "gender": {
+        "unique_values": 3,
+        "counts": {
+          "Female": 2994,
+          "Male": 2115,
+          "Other": 1
+        },
+        "positive_rate_by_category": {
+          "Female": 0.0471,
+          "Male": 0.0511,
+          "Other": 0.0
+        }
+      },
+      "ever_married": {
+        "unique_values": 2,
+        "counts": {
+          "Yes": 3353,
+          "No": 1757
+        },
+        "positive_rate_by_category": {
+          "No": 0.0165,
+          "Yes": 0.0656
+        }
+      },
+      "work_type": {
+        "unique_values": 5,
+        "counts": {
+          "Private": 2925,
+          "Self-employed": 819,
+          "children": 687,
+          "Govt_job": 657,
+          "Never_worked": 22
+        },
+        "positive_rate_by_category": {
+          "Govt_job": 0.0502,
+          "Never_worked": 0.0,
+          "Private": 0.0509,
+          "Self-employed": 0.0794,
+          "children": 0.0029
+        }
+      },
+      "Residence_type": {
+        "unique_values": 2,
+        "counts": {
+          "Urban": 2596,
+          "Rural": 2514
+        },
+        "positive_rate_by_category": {
+          "Rural": 0.0453,
+          "Urban": 0.052
+        }
+      },
+      "smoking_status": {
+        "unique_values": 4,
+        "counts": {
+          "never smoked": 1892,
+          "Unknown": 1544,
+          "formerly smoked": 885,
+          "smokes": 789
+        },
+        "positive_rate_by_category": {
+          "Unknown": 0.0304,
+          "formerly smoked": 0.0791,
+          "never smoked": 0.0476,
+          "smokes": 0.0532
+        }
+      }
+    },
+    "plots": {
+      "class_distribution": "ml/artifacts/eda_reports/stroke/class_distribution.png",
+      "missing_values": "ml/artifacts/eda_reports/stroke/missing_values.png",
+      "correlation_heatmap": "ml/artifacts/eda_reports/stroke/correlation_heatmap.png",
+      "feature_distributions": "ml/artifacts/eda_reports/stroke/feature_distributions.png",
+      "outlier_boxplots": "ml/artifacts/eda_reports/stroke/outlier_boxplots.png",
+      "categorical_target_rates": "ml/artifacts/eda_reports/stroke/categorical_target_rates.png"
+    }
+  },
+  "liver_disease": {
+    "disease_key": "liver_disease",
+    "display_name": "Liver Disease Prediction",
+    "dataset_name": "Indian Liver Patient Dataset (ILPD)",
+    "rows": 583,
+    "feature_count": 10,
+    "numeric_columns": [
+      "Age",
+      "TB",
+      "DB",
+      "Alkphos",
+      "Sgpt",
+      "Sgot",
+      "TP",
+      "ALB",
+      "A/G Ratio"
+    ],
+    "categorical_columns": [
+      "Gender"
+    ],
+    "target_column": "target",
+    "class_counts": {
+      "negative_0": 167,
+      "positive_1": 416
+    },
+    "positive_rate_pct": 71.36,
+    "imbalance_ratio": 2.49,
+    "missing_values": {
+      "A/G Ratio": 4
+    },
+    "physiological_zero_counts": {},
+    "duplicate_rows": 13,
+    "numeric_statistics": {
+      "Age": {
+        "count_valid": 583,
+        "mean": 44.746,
+        "std": 16.19,
+        "min": 4.0,
+        "q25": 33.0,
+        "median": 45.0,
+        "q75": 58.0,
+        "max": 90.0,
+        "skewness": -0.029,
+        "iqr_outliers_1_5x": 0
+      },
+      "TB": {
+        "count_valid": 583,
+        "mean": 3.299,
+        "std": 6.21,
+        "min": 0.4,
+        "q25": 0.8,
+        "median": 1.0,
+        "q75": 2.6,
+        "max": 75.0,
+        "skewness": 4.907,
+        "iqr_outliers_1_5x": 84
+      },
+      "DB": {
+        "count_valid": 583,
+        "mean": 1.486,
+        "std": 2.808,
+        "min": 0.1,
+        "q25": 0.2,
+        "median": 0.3,
+        "q75": 1.3,
+        "max": 19.7,
+        "skewness": 3.212,
+        "iqr_outliers_1_5x": 81
+      },
+      "Alkphos": {
+        "count_valid": 583,
+        "mean": 290.576,
+        "std": 242.938,
+        "min": 63.0,
+        "q25": 175.5,
+        "median": 208.0,
+        "q75": 298.0,
+        "max": 2110.0,
+        "skewness": 3.765,
+        "iqr_outliers_1_5x": 69
+      },
+      "Sgpt": {
+        "count_valid": 583,
+        "mean": 80.714,
+        "std": 182.62,
+        "min": 10.0,
+        "q25": 23.0,
+        "median": 35.0,
+        "q75": 60.5,
+        "max": 2000.0,
+        "skewness": 6.549,
+        "iqr_outliers_1_5x": 73
+      },
+      "Sgot": {
+        "count_valid": 583,
+        "mean": 109.911,
+        "std": 288.919,
+        "min": 10.0,
+        "q25": 25.0,
+        "median": 42.0,
+        "q75": 87.0,
+        "max": 4929.0,
+        "skewness": 10.546,
+        "iqr_outliers_1_5x": 66
+      },
+      "TP": {
+        "count_valid": 583,
+        "mean": 6.483,
+        "std": 1.085,
+        "min": 2.7,
+        "q25": 5.8,
+        "median": 6.6,
+        "q75": 7.2,
+        "max": 9.6,
+        "skewness": -0.286,
+        "iqr_outliers_1_5x": 8
+      },
+      "ALB": {
+        "count_valid": 583,
+        "mean": 3.142,
+        "std": 0.796,
+        "min": 0.9,
+        "q25": 2.6,
+        "median": 3.1,
+        "q75": 3.8,
+        "max": 5.5,
+        "skewness": -0.044,
+        "iqr_outliers_1_5x": 0
+      },
+      "A/G Ratio": {
+        "count_valid": 579,
+        "mean": 0.947,
+        "std": 0.32,
+        "min": 0.3,
+        "q25": 0.7,
+        "median": 0.93,
+        "q75": 1.1,
+        "max": 2.8,
+        "skewness": 0.992,
+        "iqr_outliers_1_5x": 10
+      }
+    },
+    "categorical_summary": {
+      "Gender": {
+        "unique_values": 2,
+        "counts": {
+          "Male": 441,
+          "Female": 142
+        },
+        "positive_rate_by_category": {
+          "Female": 0.6479,
+          "Male": 0.7347
+        }
+      }
+    },
+    "plots": {
+      "class_distribution": "ml/artifacts/eda_reports/liver_disease/class_distribution.png",
+      "missing_values": "ml/artifacts/eda_reports/liver_disease/missing_values.png",
+      "correlation_heatmap": "ml/artifacts/eda_reports/liver_disease/correlation_heatmap.png",
+      "feature_distributions": "ml/artifacts/eda_reports/liver_disease/feature_distributions.png",
+      "outlier_boxplots": "ml/artifacts/eda_reports/liver_disease/outlier_boxplots.png",
+      "categorical_target_rates": "ml/artifacts/eda_reports/liver_disease/categorical_target_rates.png"
+    }
+  },
+  "kidney_disease": {
+    "disease_key": "kidney_disease",
+    "display_name": "Chronic Kidney Disease Prediction",
+    "dataset_name": "UCI Chronic Kidney Disease Dataset",
+    "rows": 400,
+    "feature_count": 24,
+    "numeric_columns": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "pcv",
+      "wbcc",
+      "rbcc"
+    ],
+    "categorical_columns": [
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ],
+    "target_column": "target",
+    "class_counts": {
+      "negative_0": 150,
+      "positive_1": 250
+    },
+    "positive_rate_pct": 62.5,
+    "imbalance_ratio": 1.67,
+    "missing_values": {
+      "age": 9,
+      "bp": 12,
+      "sg": 47,
+      "al": 46,
+      "su": 49,
+      "rbc": 152,
+      "pc": 65,
+      "pcc": 4,
+      "ba": 4,
+      "bgr": 44,
+      "bu": 19,
+      "sc": 17,
+      "sod": 87,
+      "pot": 88,
+      "hemo": 52,
+      "pcv": 71,
+      "wbcc": 106,
+      "rbcc": 131,
+      "htn": 2,
+      "dm": 2,
+      "cad": 2,
+      "appet": 1,
+      "pe": 1,
+      "ane": 1
+    },
+    "physiological_zero_counts": {},
+    "duplicate_rows": 0,
+    "numeric_statistics": {
+      "age": {
+        "count_valid": 391,
+        "mean": 51.483,
+        "std": 17.17,
+        "min": 2.0,
+        "q25": 42.0,
+        "median": 55.0,
+        "q75": 64.5,
+        "max": 90.0,
+        "skewness": -0.668,
+        "iqr_outliers_1_5x": 10
+      },
+      "bp": {
+        "count_valid": 388,
+        "mean": 76.469,
+        "std": 13.684,
+        "min": 50.0,
+        "q25": 70.0,
+        "median": 80.0,
+        "q75": 80.0,
+        "max": 180.0,
+        "skewness": 1.605,
+        "iqr_outliers_1_5x": 36
+      },
+      "sg": {
+        "count_valid": 353,
+        "mean": 1.017,
+        "std": 0.006,
+        "min": 1.005,
+        "q25": 1.01,
+        "median": 1.02,
+        "q75": 1.02,
+        "max": 1.025,
+        "skewness": -0.172,
+        "iqr_outliers_1_5x": 0
+      },
+      "al": {
+        "count_valid": 354,
+        "mean": 1.017,
+        "std": 1.353,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 2.0,
+        "max": 5.0,
+        "skewness": 0.998,
+        "iqr_outliers_1_5x": 0
+      },
+      "su": {
+        "count_valid": 351,
+        "mean": 0.45,
+        "std": 1.099,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 5.0,
+        "skewness": 2.464,
+        "iqr_outliers_1_5x": 61
+      },
+      "bgr": {
+        "count_valid": 356,
+        "mean": 148.037,
+        "std": 79.282,
+        "min": 22.0,
+        "q25": 99.0,
+        "median": 121.0,
+        "q75": 163.0,
+        "max": 490.0,
+        "skewness": 2.011,
+        "iqr_outliers_1_5x": 34
+      },
+      "bu": {
+        "count_valid": 381,
+        "mean": 57.426,
+        "std": 50.503,
+        "min": 1.5,
+        "q25": 27.0,
+        "median": 42.0,
+        "q75": 66.0,
+        "max": 391.0,
+        "skewness": 2.634,
+        "iqr_outliers_1_5x": 38
+      },
+      "sc": {
+        "count_valid": 383,
+        "mean": 3.072,
+        "std": 5.741,
+        "min": 0.4,
+        "q25": 0.9,
+        "median": 1.3,
+        "q75": 2.8,
+        "max": 76.0,
+        "skewness": 7.51,
+        "iqr_outliers_1_5x": 51
+      },
+      "sod": {
+        "count_valid": 313,
+        "mean": 137.529,
+        "std": 10.409,
+        "min": 4.5,
+        "q25": 135.0,
+        "median": 138.0,
+        "q75": 142.0,
+        "max": 163.0,
+        "skewness": -6.997,
+        "iqr_outliers_1_5x": 16
+      },
+      "pot": {
+        "count_valid": 312,
+        "mean": 4.627,
+        "std": 3.194,
+        "min": 2.5,
+        "q25": 3.8,
+        "median": 4.4,
+        "q75": 4.9,
+        "max": 47.0,
+        "skewness": 11.583,
+        "iqr_outliers_1_5x": 4
+      },
+      "hemo": {
+        "count_valid": 348,
+        "mean": 12.526,
+        "std": 2.913,
+        "min": 3.1,
+        "q25": 10.3,
+        "median": 12.65,
+        "q75": 15.0,
+        "max": 17.8,
+        "skewness": -0.335,
+        "iqr_outliers_1_5x": 1
+      },
+      "pcv": {
+        "count_valid": 329,
+        "mean": 38.884,
+        "std": 8.99,
+        "min": 9.0,
+        "q25": 32.0,
+        "median": 40.0,
+        "q75": 45.0,
+        "max": 54.0,
+        "skewness": -0.434,
+        "iqr_outliers_1_5x": 1
+      },
+      "wbcc": {
+        "count_valid": 294,
+        "mean": 8406.122,
+        "std": 2944.474,
+        "min": 2200.0,
+        "q25": 6500.0,
+        "median": 8000.0,
+        "q75": 9800.0,
+        "max": 26400.0,
+        "skewness": 1.622,
+        "iqr_outliers_1_5x": 10
+      },
+      "rbcc": {
+        "count_valid": 269,
+        "mean": 4.707,
+        "std": 1.025,
+        "min": 2.1,
+        "q25": 3.9,
+        "median": 4.8,
+        "q75": 5.4,
+        "max": 8.0,
+        "skewness": -0.183,
+        "iqr_outliers_1_5x": 1
+      }
+    },
+    "categorical_summary": {
+      "rbc": {
+        "unique_values": 2,
+        "counts": {
+          "normal": 201,
+          "MISSING": 152,
+          "abnormal": 47
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.9408,
+          "abnormal": 1.0,
+          "normal": 0.2985
+        }
+      },
+      "pc": {
+        "unique_values": 2,
+        "counts": {
+          "normal": 259,
+          "abnormal": 76,
+          "MISSING": 65
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.8615,
+          "abnormal": 1.0,
+          "normal": 0.4556
+        }
+      },
+      "pcc": {
+        "unique_values": 2,
+        "counts": {
+          "notpresent": 354,
+          "present": 42,
+          "MISSING": 4
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "notpresent": 0.5876,
+          "present": 1.0
+        }
+      },
+      "ba": {
+        "unique_values": 2,
+        "counts": {
+          "notpresent": 374,
+          "present": 22,
+          "MISSING": 4
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "notpresent": 0.6096,
+          "present": 1.0
+        }
+      },
+      "htn": {
+        "unique_values": 2,
+        "counts": {
+          "no": 251,
+          "yes": 147,
+          "MISSING": 2
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "no": 0.4104,
+          "yes": 1.0
+        }
+      },
+      "dm": {
+        "unique_values": 2,
+        "counts": {
+          "no": 261,
+          "yes": 137,
+          "MISSING": 2
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "no": 0.433,
+          "yes": 1.0
+        }
+      },
+      "cad": {
+        "unique_values": 2,
+        "counts": {
+          "no": 364,
+          "yes": 34,
+          "MISSING": 2
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "no": 0.5934,
+          "yes": 1.0
+        }
+      },
+      "appet": {
+        "unique_values": 2,
+        "counts": {
+          "good": 317,
+          "poor": 82,
+          "MISSING": 1
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "good": 0.53,
+          "poor": 1.0
+        }
+      },
+      "pe": {
+        "unique_values": 2,
+        "counts": {
+          "no": 323,
+          "yes": 76,
+          "MISSING": 1
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "no": 0.5387,
+          "yes": 1.0
+        }
+      },
+      "ane": {
+        "unique_values": 2,
+        "counts": {
+          "no": 339,
+          "yes": 60,
+          "MISSING": 1
+        },
+        "positive_rate_by_category": {
+          "MISSING": 0.0,
+          "no": 0.5605,
+          "yes": 1.0
+        }
+      }
+    },
+    "plots": {
+      "class_distribution": "ml/artifacts/eda_reports/kidney_disease/class_distribution.png",
+      "missing_values": "ml/artifacts/eda_reports/kidney_disease/missing_values.png",
+      "correlation_heatmap": "ml/artifacts/eda_reports/kidney_disease/correlation_heatmap.png",
+      "feature_distributions": "ml/artifacts/eda_reports/kidney_disease/feature_distributions.png",
+      "outlier_boxplots": "ml/artifacts/eda_reports/kidney_disease/outlier_boxplots.png",
+      "categorical_target_rates": "ml/artifacts/eda_reports/kidney_disease/categorical_target_rates.png"
+    }
+  }
+}

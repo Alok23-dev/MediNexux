@@ -1,0 +1,129 @@
+{
+  "disease_key": "diabetes",
+  "display_name": "Diabetes Prediction",
+  "split_stats": {
+    "raw_rows": 768,
+    "clean_rows": 768,
+    "duplicates_removed": 0,
+    "train_rows": 614,
+    "test_rows": 154,
+    "train_positive": 214,
+    "test_positive": 54
+  },
+  "imbalance_strategy": "Class-weighted loss",
+  "best_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "cv_metrics": {
+        "accuracy": 0.7671,
+        "precision": 0.6518,
+        "recall": 0.7197,
+        "f1": 0.683,
+        "roc_auc": 0.849
+      },
+      "test_metrics": {
+        "accuracy": 0.7078,
+        "precision": 0.5672,
+        "recall": 0.7037,
+        "f1": 0.6281,
+        "roc_auc": 0.808,
+        "confusion_matrix": [
+          [
+            71,
+            29
+          ],
+          [
+            16,
+            38
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.7843
+    },
+    "random_forest": {
+      "cv_metrics": {
+        "accuracy": 0.7557,
+        "precision": 0.6317,
+        "recall": 0.7288,
+        "f1": 0.6757,
+        "roc_auc": 0.8326
+      },
+      "test_metrics": {
+        "accuracy": 0.7468,
+        "precision": 0.6154,
+        "recall": 0.7407,
+        "f1": 0.6723,
+        "roc_auc": 0.8235,
+        "confusion_matrix": [
+          [
+            75,
+            25
+          ],
+          [
+            14,
+            40
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.7807
+    },
+    "xgboost": {
+      "cv_metrics": {
+        "accuracy": 0.7492,
+        "precision": 0.6338,
+        "recall": 0.668,
+        "f1": 0.6488,
+        "roc_auc": 0.8076
+      },
+      "test_metrics": {
+        "accuracy": 0.7338,
+        "precision": 0.6102,
+        "recall": 0.6667,
+        "f1": 0.6372,
+        "roc_auc": 0.8243,
+        "confusion_matrix": [
+          [
+            77,
+            23
+          ],
+          [
+            18,
+            36
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.7378
+    },
+    "lightgbm": {
+      "cv_metrics": {
+        "accuracy": 0.7329,
+        "precision": 0.6167,
+        "recall": 0.6262,
+        "f1": 0.6202,
+        "roc_auc": 0.7875
+      },
+      "test_metrics": {
+        "accuracy": 0.7597,
+        "precision": 0.6491,
+        "recall": 0.6852,
+        "f1": 0.6667,
+        "roc_auc": 0.822,
+        "confusion_matrix": [
+          [
+            80,
+            20
+          ],
+          [
+            17,
+            37
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.7068
+    }
+  },
+  "plots": {
+    "comparison": "ml/artifacts/metrics/diabetes_comparison.png",
+    "roc_cm": "ml/artifacts/metrics/diabetes_roc_cm.png"
+  }
+}

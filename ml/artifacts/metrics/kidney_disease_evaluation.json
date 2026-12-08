@@ -1,0 +1,129 @@
+{
+  "disease_key": "kidney_disease",
+  "display_name": "Chronic Kidney Disease Prediction",
+  "split_stats": {
+    "raw_rows": 400,
+    "clean_rows": 400,
+    "duplicates_removed": 0,
+    "train_rows": 320,
+    "test_rows": 80,
+    "train_positive": 200,
+    "test_positive": 50
+  },
+  "imbalance_strategy": "Class-weighted loss",
+  "best_model": "random_forest",
+  "models": {
+    "logistic_regression": {
+      "cv_metrics": {
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.9898,
+        "roc_auc": 0.9998
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.9899
+    },
+    "random_forest": {
+      "cv_metrics": {
+        "accuracy": 0.9906,
+        "precision": 0.9902,
+        "recall": 0.995,
+        "f1": 0.9925,
+        "roc_auc": 0.9996
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.9973
+    },
+    "xgboost": {
+      "cv_metrics": {
+        "accuracy": 0.9812,
+        "precision": 0.9851,
+        "recall": 0.985,
+        "f1": 0.985,
+        "roc_auc": 0.9983
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.9916
+    },
+    "lightgbm": {
+      "cv_metrics": {
+        "accuracy": 0.9938,
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.9949,
+        "roc_auc": 0.9994
+      },
+      "test_metrics": {
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.9899,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            1,
+            49
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.9947
+    }
+  },
+  "plots": {
+    "comparison": "ml/artifacts/metrics/kidney_disease_comparison.png",
+    "roc_cm": "ml/artifacts/metrics/kidney_disease_roc_cm.png"
+  }
+}

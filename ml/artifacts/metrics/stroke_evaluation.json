@@ -1,0 +1,129 @@
+{
+  "disease_key": "stroke",
+  "display_name": "Stroke Risk Prediction",
+  "split_stats": {
+    "raw_rows": 5110,
+    "clean_rows": 5110,
+    "duplicates_removed": 0,
+    "train_rows": 4088,
+    "test_rows": 1022,
+    "train_positive": 199,
+    "test_positive": 50
+  },
+  "imbalance_strategy": "SMOTE (train-fold only)",
+  "best_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "cv_metrics": {
+        "accuracy": 0.7444,
+        "precision": 0.1337,
+        "recall": 0.7742,
+        "f1": 0.2279,
+        "roc_auc": 0.8358
+      },
+      "test_metrics": {
+        "accuracy": 0.7495,
+        "precision": 0.1373,
+        "recall": 0.78,
+        "f1": 0.2335,
+        "roc_auc": 0.8433,
+        "confusion_matrix": [
+          [
+            727,
+            245
+          ],
+          [
+            11,
+            39
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.805
+    },
+    "random_forest": {
+      "cv_metrics": {
+        "accuracy": 0.8019,
+        "precision": 0.1344,
+        "recall": 0.5678,
+        "f1": 0.217,
+        "roc_auc": 0.8023
+      },
+      "test_metrics": {
+        "accuracy": 0.7945,
+        "precision": 0.1396,
+        "recall": 0.62,
+        "f1": 0.2279,
+        "roc_auc": 0.7989,
+        "confusion_matrix": [
+          [
+            781,
+            191
+          ],
+          [
+            19,
+            31
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.685
+    },
+    "xgboost": {
+      "cv_metrics": {
+        "accuracy": 0.8836,
+        "precision": 0.1577,
+        "recall": 0.3221,
+        "f1": 0.2116,
+        "roc_auc": 0.8039
+      },
+      "test_metrics": {
+        "accuracy": 0.8699,
+        "precision": 0.1327,
+        "recall": 0.3,
+        "f1": 0.184,
+        "roc_auc": 0.7909,
+        "confusion_matrix": [
+          [
+            874,
+            98
+          ],
+          [
+            35,
+            15
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.563
+    },
+    "lightgbm": {
+      "cv_metrics": {
+        "accuracy": 0.9,
+        "precision": 0.1417,
+        "recall": 0.211,
+        "f1": 0.1694,
+        "roc_auc": 0.7981
+      },
+      "test_metrics": {
+        "accuracy": 0.9012,
+        "precision": 0.1852,
+        "recall": 0.3,
+        "f1": 0.229,
+        "roc_auc": 0.7887,
+        "confusion_matrix": [
+          [
+            906,
+            66
+          ],
+          [
+            35,
+            15
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.5046
+    }
+  },
+  "plots": {
+    "comparison": "ml/artifacts/metrics/stroke_comparison.png",
+    "roc_cm": "ml/artifacts/metrics/stroke_roc_cm.png"
+  }
+}

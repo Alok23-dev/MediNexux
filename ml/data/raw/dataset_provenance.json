@@ -1,0 +1,111 @@
+{
+  "downloaded_at_utc": "2026-12-07T16:18:38.725293+00:00",
+  "datasets": {
+    "diabetes": {
+      "file": "C:\\Users\\naman\\Desktop\\Multi_Disease\\ml\\data\\raw\\diabetes.csv",
+      "source": "OpenML dataset ID 37 (Pima Indians Diabetes / NIDDK)",
+      "rows": 768,
+      "columns": [
+        "preg",
+        "plas",
+        "pres",
+        "skin",
+        "insu",
+        "mass",
+        "pedi",
+        "age",
+        "Outcome"
+      ]
+    },
+    "heart_disease": {
+      "file": "C:\\Users\\naman\\Desktop\\Multi_Disease\\ml\\data\\raw\\heart_disease.csv",
+      "source": "UCI Machine Learning Repository ID 45 (Heart Disease - Cleveland)",
+      "rows": 303,
+      "columns": [
+        "age",
+        "sex",
+        "cp",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "slope",
+        "ca",
+        "thal",
+        "target"
+      ]
+    },
+    "stroke": {
+      "file": "C:\\Users\\naman\\Desktop\\Multi_Disease\\ml\\data\\raw\\stroke.csv",
+      "source": "https://raw.githubusercontent.com/chandanverma07/DataSets/master/healthcare-dataset-stroke-data.csv",
+      "rows": 5110,
+      "columns": [
+        "id",
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "ever_married",
+        "work_type",
+        "Residence_type",
+        "avg_glucose_level",
+        "bmi",
+        "smoking_status",
+        "stroke"
+      ]
+    },
+    "liver_disease": {
+      "file": "C:\\Users\\naman\\Desktop\\Multi_Disease\\ml\\data\\raw\\liver_disease.csv",
+      "source": "UCI Machine Learning Repository ID 225 (Indian Liver Patient Dataset)",
+      "rows": 583,
+      "columns": [
+        "Age",
+        "Gender",
+        "TB",
+        "DB",
+        "Alkphos",
+        "Sgpt",
+        "Sgot",
+        "TP",
+        "ALB",
+        "A/G Ratio",
+        "target"
+      ]
+    },
+    "kidney_disease": {
+      "file": "C:\\Users\\naman\\Desktop\\Multi_Disease\\ml\\data\\raw\\kidney_disease.csv",
+      "source": "UCI Machine Learning Repository ID 336 (Chronic Kidney Disease)",
+      "rows": 400,
+      "columns": [
+        "age",
+        "bp",
+        "sg",
+        "al",
+        "su",
+        "rbc",
+        "pc",
+        "pcc",
+        "ba",
+        "bgr",
+        "bu",
+        "sc",
+        "sod",
+        "pot",
+        "hemo",
+        "pcv",
+        "wbcc",
+        "rbcc",
+        "htn",
+        "dm",
+        "cad",
+        "appet",
+        "pe",
+        "ane",
+        "target"
+      ]
+    }
+  }
+}

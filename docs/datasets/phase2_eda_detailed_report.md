@@ -1,0 +1,45 @@
+# Phase 2: Detailed Dataset Collection & Exploratory Data Analysis Report
+
+All datasets were downloaded programmatically via [download_datasets.py](file:///c:/Users/naman/Desktop/Multi_Disease/ml/data/download_datasets.py) and analyzed independently via [run_eda.py](file:///c:/Users/naman/Desktop/Multi_Disease/ml/eda/run_eda.py). All metrics below are measured directly from the downloaded raw CSVs and saved in [eda_summary.json](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/eda_summary.json) and [dataset_provenance.json](file:///c:/Users/naman/Desktop/Multi_Disease/ml/data/raw/dataset_provenance.json).
+
+---
+
+## 1. Cross-Dataset Overview
+
+| Disease Module | Dataset & Verified Source | Rows | Predictors | Target Positive Rate | Imbalance Ratio | Duplicates | Missing Data Findings |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Diabetes** (`diabetes`) | OpenML ID 37 (Pima Indians Diabetes / NIDDK) | 768 | 8 numeric | 34.90% (`268` pos / `500` neg) | 1.87 : 1 | 0 | 0 explicit NaNs; physiological zeros in `insu` (374), `skin` (227), `pres` (35), `mass` (11), `plas` (5) |
+| **Heart Disease** (`heart_disease`) | UCI ML Repository ID 45 (Cleveland) | 303 | 13 (`num > 0` binarized) | 45.87% (`139` pos / `164` neg) | 1.18 : 1 | 0 | `ca` (4), `thal` (2) |
+| **Stroke Risk** (`stroke`) | Public Healthcare Stroke CSV (`chandanverma07/DataSets`) | 5,110 | 10 (`id` excluded) | 4.87% (`249` pos / `4,861` neg) | 19.52 : 1 | 0 | `bmi` (201) |
+| **Liver Disease** (`liver_disease`) | UCI ML Repository ID 225 (ILPD, `1->1, 2->0`) | 583 | 10 (9 num, 1 cat) | 71.36% (`416` pos / `167` neg) | 2.49 : 1 | 13 | `A/G Ratio` (4) |
+| **Kidney Disease** (`kidney_disease`) | UCI ML Repository ID 336 (CKD) | 400 | 24 (14 num, 10 cat) | 62.50% (`250` pos / `150` neg) | 1.67 : 1 | 0 | Missingness across all 24 columns (`rbc` 152, `rbcc` 131, `wbcc` 106, `pot` 88, `sod` 87, etc.) |
+
+---
+
+## 2. Dataset-by-Dataset Clinical & Statistical Findings
+
+### 2.1 Diabetes (`diabetes`)
+- **Feature Semantics:** `preg` (pregnancies), `plas` (2h plasma glucose), `pres` (diastolic BP mm Hg), `skin` (triceps skin fold mm), `insu` (2h serum insulin mu U/mL), `mass` (BMI kg/m²), `pedi` (diabetes pedigree score), `age` (years).
+- **Hidden Missingness & Skewness:** Over 48% of `insu` (`374/768`) and 29.5% of `skin` (`227/768`) are coded as `0`. Excluding zeros, `insu` is heavily right-skewed (`skew = 2.166`, `24` IQR outliers, max `846.0`), and `pedi` has `skew = 1.92` (`29` outliers).
+- **Demographic Scope Limitation:** Cohort consists exclusively of female Pima Indian patients aged >= 21.
+- **Generated Plots:** [class_distribution.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/diabetes/class_distribution.png), [missing_values.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/diabetes/missing_values.png), [correlation_heatmap.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/diabetes/correlation_heatmap.png), [feature_distributions.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/diabetes/feature_distributions.png), [outlier_boxplots.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/diabetes/outlier_boxplots.png).
+
+### 2.2 Heart Disease (`heart_disease`)
+- **Feature Semantics:** `age`, `sex`, `cp` (chest pain type 1–4), `trestbps` (resting BP), `chol` (cholesterol mg/dL), `fbs` (fasting blood sugar > 120), `restecg` (resting ECG 0–2), `thalach` (max HR), `exang` (exercise angina), `oldpeak` (ST depression), `slope` (ST slope 1–3), `ca` (major vessels 0–3), `thal` (thalassemia 3/6/7).
+- **Target & Missingness:** Original UCI severity `num` (`0..4`) binarized (`0` vs `>0`), giving `45.87%` positive prevalence (`1.18:1` balanced). Only `ca` (`4`) and `thal` (`2`) have missing values.
+- **Generated Plots:** [class_distribution.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/heart_disease/class_distribution.png), [missing_values.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/heart_disease/missing_values.png), [correlation_heatmap.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/heart_disease/correlation_heatmap.png), [feature_distributions.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/heart_disease/feature_distributions.png), [outlier_boxplots.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/heart_disease/outlier_boxplots.png).
+
+### 2.3 Stroke Risk (`stroke`)
+- **Feature Semantics:** `age`, `hypertension`, `heart_disease`, `avg_glucose_level`, `bmi`, plus categorical `gender` (`Female`: 2,994; `Male`: 2,115; `Other`: 1), `ever_married`, `work_type`, `Residence_type`, and `smoking_status`.
+- **Imbalance & Distribution:** Severe `19.52:1` class imbalance (`4.87%` positive), directly justifying **training-fold-only SMOTE** and recall-prioritized model selection. `avg_glucose_level` shows bimodal/right-skewed distribution (`skew = 1.572`, `627` IQR outliers). Categorical stroke rates range from `0.29%` (`children`) and `1.65%` (`ever_married=No`) up to `7.94%` (`Self-employed`) and `7.91%` (`formerly smoked`).
+- **Generated Plots:** [class_distribution.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/stroke/class_distribution.png), [missing_values.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/stroke/missing_values.png), [correlation_heatmap.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/stroke/correlation_heatmap.png), [feature_distributions.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/stroke/feature_distributions.png), [outlier_boxplots.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/stroke/outlier_boxplots.png), [categorical_target_rates.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/stroke/categorical_target_rates.png).
+
+### 2.4 Liver Disease (`liver_disease`)
+- **Feature Semantics:** `Age`, `Gender` (`Male`: 441 with `73.47%` positive rate; `Female`: 142 with `64.79%` positive rate), `TB` (total bilirubin), `DB` (direct bilirubin), `Alkphos`, `Sgpt` (ALT), `Sgot` (AST), `TP` (total proteins), `ALB` (albumin), `A/G Ratio`.
+- **Duplicates & Extreme Skewness:** Contains `13` exact duplicate rows (`583 -> 570` unique rows after deduplication). Liver enzymes and bilirubin are strongly heavy-tailed (`Sgot` `skew = 10.546`, max `4929.0`; `Sgpt` `skew = 6.549`, max `2000.0`; `TB` `skew = 4.907`, max `75.0`), motivating `IQRClipper` + `RobustScaler` in Phase 3.
+- **Generated Plots:** [class_distribution.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/liver_disease/class_distribution.png), [missing_values.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/liver_disease/missing_values.png), [correlation_heatmap.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/liver_disease/correlation_heatmap.png), [feature_distributions.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/liver_disease/feature_distributions.png), [outlier_boxplots.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/liver_disease/outlier_boxplots.png), [categorical_target_rates.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/liver_disease/categorical_target_rates.png).
+
+### 2.5 Chronic Kidney Disease (`kidney_disease`)
+- **Feature Semantics:** 14 numeric labs (`age`, `bp`, `sg`, `al`, `su`, `bgr`, `bu`, `sc`, `sod`, `pot`, `hemo`, `pcv`, `wbcc`, `rbcc`) and 10 clinical categorical flags (`rbc`, `pc`, `pcc`, `ba`, `htn`, `dm`, `cad`, `appet`, `pe`, `ane`).
+- **Missingness & Separability Caveat:** Missingness spans all 24 predictors (`rbc` 152, `rbcc` 131, `wbcc` 106, `pot` 88, `sod` 87). Notably, `94.08%` of `rbc=MISSING` rows are CKD-positive, and abnormal flags (`htn=yes`, `dm=yes`, `pe=yes`, `ane=yes`, `appet=poor`) exhibit `100%` CKD positive rate in this 400-patient UCI cohort—documenting strong dataset separability/MNAR missingness that must be noted alongside high classification metrics.
+- **Generated Plots:** [class_distribution.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/kidney_disease/class_distribution.png), [missing_values.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/kidney_disease/missing_values.png), [correlation_heatmap.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/kidney_disease/correlation_heatmap.png), [feature_distributions.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/kidney_disease/feature_distributions.png), [outlier_boxplots.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/kidney_disease/outlier_boxplots.png), [categorical_target_rates.png](file:///c:/Users/naman/Desktop/Multi_Disease/ml/artifacts/eda_reports/kidney_disease/categorical_target_rates.png).

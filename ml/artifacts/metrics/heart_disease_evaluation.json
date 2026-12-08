@@ -1,0 +1,129 @@
+{
+  "disease_key": "heart_disease",
+  "display_name": "Heart Disease Prediction",
+  "split_stats": {
+    "raw_rows": 303,
+    "clean_rows": 303,
+    "duplicates_removed": 0,
+    "train_rows": 242,
+    "test_rows": 61,
+    "train_positive": 111,
+    "test_positive": 28
+  },
+  "imbalance_strategy": "Class-weighted loss",
+  "best_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "cv_metrics": {
+        "accuracy": 0.8552,
+        "precision": 0.8697,
+        "recall": 0.819,
+        "f1": 0.8385,
+        "roc_auc": 0.912
+      },
+      "test_metrics": {
+        "accuracy": 0.8689,
+        "precision": 0.8125,
+        "recall": 0.9286,
+        "f1": 0.8667,
+        "roc_auc": 0.9578,
+        "confusion_matrix": [
+          [
+            27,
+            6
+          ],
+          [
+            2,
+            26
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.8655
+    },
+    "random_forest": {
+      "cv_metrics": {
+        "accuracy": 0.8098,
+        "precision": 0.8106,
+        "recall": 0.7735,
+        "f1": 0.7865,
+        "roc_auc": 0.8944
+      },
+      "test_metrics": {
+        "accuracy": 0.8852,
+        "precision": 0.8387,
+        "recall": 0.9286,
+        "f1": 0.8814,
+        "roc_auc": 0.9491,
+        "confusion_matrix": [
+          [
+            28,
+            5
+          ],
+          [
+            2,
+            26
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.8339
+    },
+    "xgboost": {
+      "cv_metrics": {
+        "accuracy": 0.785,
+        "precision": 0.7743,
+        "recall": 0.7565,
+        "f1": 0.7628,
+        "roc_auc": 0.8641
+      },
+      "test_metrics": {
+        "accuracy": 0.8689,
+        "precision": 0.8125,
+        "recall": 0.9286,
+        "f1": 0.8667,
+        "roc_auc": 0.9459,
+        "confusion_matrix": [
+          [
+            27,
+            6
+          ],
+          [
+            2,
+            26
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.8103
+    },
+    "lightgbm": {
+      "cv_metrics": {
+        "accuracy": 0.7809,
+        "precision": 0.7751,
+        "recall": 0.7383,
+        "f1": 0.7545,
+        "roc_auc": 0.853
+      },
+      "test_metrics": {
+        "accuracy": 0.918,
+        "precision": 0.871,
+        "recall": 0.9643,
+        "f1": 0.9153,
+        "roc_auc": 0.96,
+        "confusion_matrix": [
+          [
+            29,
+            4
+          ],
+          [
+            1,
+            27
+          ]
+        ]
+      },
+      "cv_clinical_selection_score": 0.7956
+    }
+  },
+  "plots": {
+    "comparison": "ml/artifacts/metrics/heart_disease_comparison.png",
+    "roc_cm": "ml/artifacts/metrics/heart_disease_roc_cm.png"
+  }
+}
