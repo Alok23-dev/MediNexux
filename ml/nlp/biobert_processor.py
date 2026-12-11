@@ -9,6 +9,7 @@ alignment scores per disease without fabricated training labels.
 from __future__ import annotations
 
 import logging
+import os
 import re
 import threading
 from dataclasses import dataclass
@@ -16,8 +17,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import torch
-from transformers import AutoModel, AutoTokenizer
 
 logger = logging.getLogger(__name__)
 
@@ -102,10 +101,10 @@ class BioBERTProcessor:
 
     def __init__(self, model_name: str = DEFAULT_BIOBERT_MODEL) -> None:
         self.model_name = model_name
-        self._tokenizer: AutoTokenizer | None = None
-        self._model: AutoModel | None = None
+        self._tokenizer: Any = None
+        self._model: Any = None
         self._prototype_cache: dict[str, dict[str, np.ndarray]] = {}
-        self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self._device: Any = None
 
     @classmethod
     def get_instance(cls, model_name: str = DEFAULT_BIOBERT_MODEL) -> "BioBERTProcessor":
@@ -119,6 +118,10 @@ class BioBERTProcessor:
             return
         with self._lock:
             if self._tokenizer is None or self._model is None:
+                import torch
+                from transformers import AutoModel, AutoTokenizer
+
+                self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
                 local_dir = LOCAL_BIOBERT_DIR / self.model_name.replace("/", "__")
                 if local_dir.exists() and any(local_dir.iterdir()):
                     logger.info("Loading BioBERT from local workspace cache '%s' on %s...", local_dir, self._device)
@@ -144,9 +147,10 @@ class BioBERTProcessor:
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         return cleaned
 
-    @torch.inference_mode()
     def encode_text(self, text: str) -> np.ndarray:
         """Encode clinical text (chunked for long PDF reports) into a normalized 768-d BioBERT vector."""
+        import torch
+
         self._ensure_loaded()
         assert self._tokenizer is not None and self._model is not None
         cleaned = self.preprocess_medical_text(text)
@@ -158,21 +162,22 @@ class BioBERTProcessor:
         chunks = [cleaned[i : i + chunk_size] for i in range(0, min(len(cleaned), chunk_size * 5), chunk_size)]
         chunk_vectors: list[np.ndarray] = []
 
-        for chunk in chunks:
-            encoded = self._tokenizer(
-                chunk,
-                padding=True,
-                truncation=True,
-                max_length=256,
-                return_tensors="pt",
-            ).to(self._device)
-            outputs = self._model(**encoded)
-            token_embeddings = outputs.last_hidden_state
-            mask = encoded["attention_mask"].unsqueeze(-1).expand(token_embeddings.size()).float()
-            summed = torch.sum(token_embeddings * mask, dim=1)
-            counts = torch.clamp(mask.sum(dim=1), min=1e-9)
-            mean_pooled = (summed / counts).squeeze(0).cpu().numpy()
-            chunk_vectors.append(mean_pooled)
+        with torch.inference_mode():
+            for chunk in chunks:
+                encoded = self._tokenizer(
+                    chunk,
+                    padding=True,
+                    truncation=True,
+                    max_length=256,
+                    return_tensors="pt",
+                ).to(self._device)
+                outputs = self._model(**encoded)
+                token_embeddings = outputs.last_hidden_state
+                mask = encoded["attention_mask"].unsqueeze(-1).expand(token_embeddings.size()).float()
+                summed = torch.sum(token_embeddings * mask, dim=1)
+                counts = torch.clamp(mask.sum(dim=1), min=1e-9)
+                mean_pooled = (summed / counts).squeeze(0).cpu().numpy()
+                chunk_vectors.append(mean_pooled)
 
         combined = np.mean(np.vstack(chunk_vectors), axis=0)
         norm = float(np.linalg.norm(combined))
@@ -209,9 +214,52 @@ class BioBERTProcessor:
                 disease_semantic_scores={},
             )
 
-        emb = self.encode_text(cleaned)
         lower_text = cleaned.lower()
         target_diseases = disease_keys or list(DISEASE_CLINICAL_PROTOTYPES.keys())
+
+        if os.getenv("DISABLE_BIOBERT", "").lower() == "true":
+            scores = {}
+            for d_key in target_diseases:
+                matched = [kw for kw in CLINICAL_CONCEPT_KEYWORDS.get(d_key, []) if kw in lower_text]
+                diff = min(0.15, 0.04 * len(matched))
+                scores[d_key] = {
+                    "risk_prototype_similarity": round(0.5 + diff, 4),
+                    "benign_prototype_similarity": 0.5,
+                    "semantic_differential": round(diff, 4),
+                    "matched_clinical_concepts": matched,
+                }
+            return BioBERTAnalysisResult(
+                text_present=True,
+                model_name=f"{self.model_name} (lightweight-concept-mode)",
+                embedding_dim=768,
+                embedding_l2_norm=1.0,
+                embedding_summary=[],
+                disease_semantic_scores=scores,
+            )
+
+        try:
+            emb = self.encode_text(cleaned)
+        except Exception as exc:
+            logger.warning("BioBERT unavailable (%s); falling back to concept scoring.", exc)
+            scores = {}
+            for d_key in target_diseases:
+                matched = [kw for kw in CLINICAL_CONCEPT_KEYWORDS.get(d_key, []) if kw in lower_text]
+                diff = min(0.15, 0.04 * len(matched))
+                scores[d_key] = {
+                    "risk_prototype_similarity": round(0.5 + diff, 4),
+                    "benign_prototype_similarity": 0.5,
+                    "semantic_differential": round(diff, 4),
+                    "matched_clinical_concepts": matched,
+                }
+            return BioBERTAnalysisResult(
+                text_present=True,
+                model_name=f"{self.model_name} (fallback)",
+                embedding_dim=768,
+                embedding_l2_norm=1.0,
+                embedding_summary=[],
+                disease_semantic_scores=scores,
+            )
+
         scores: dict[str, dict[str, Any]] = {}
 
         for d_key in target_diseases:

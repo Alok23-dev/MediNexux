@@ -11,13 +11,8 @@ from pathlib import Path
 from typing import Any
 
 import joblib
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import shap
-from lime.lime_tabular import LimeTabularExplainer
 
 logger = logging.getLogger(__name__)
 
@@ -73,6 +68,9 @@ class DiseaseExplainerEngine:
             classifier = pipeline.named_steps["classifier"]
             feature_names = xai_bg["transformed_feature_names"]
             X_bg = np.asarray(xai_bg["X_train_transformed_bg"], dtype=float)
+
+            import shap
+            from lime.lime_tabular import LimeTabularExplainer
 
             best_name = model_artifact["best_model_name"]
             if best_name == "logistic_regression":
@@ -155,6 +153,10 @@ class DiseaseExplainerEngine:
         # 3. Save local SHAP contribution plot
         plot_rel_path: str | None = None
         if plot_id:
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+
             plot_file = XAI_PLOTS_DIR / f"{disease_key}_{plot_id}_shap.png"
             ordered = list(reversed(top_shap))
             labels = [item["feature"] for item in ordered]

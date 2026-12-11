@@ -24,3 +24,5 @@ services:
         value: dmis-lab/biobert-base-cased-v1.2
       - key: USE_BIOBERT_CACHE
         value: "true"
+      - key: DISABLE_BIOBERT
+        value: "true"
