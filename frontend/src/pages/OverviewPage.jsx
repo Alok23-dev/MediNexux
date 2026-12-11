@@ -144,11 +144,6 @@ export default function OverviewPage() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const isDoctor = user?.role === "doctor" || user?.role === "admin";
-  const visibleModules = PLATFORM_MODULES.filter((m) => {
-    if (m.to === "/doctor") return isDoctor;
-    if (m.to === "/dashboard") return !isDoctor;
-    return true;
-  });
 
   useEffect(() => {
     api
@@ -201,26 +196,35 @@ export default function OverviewPage() {
           </span>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {visibleModules.map(({ to, title, desc, icon: Icon, badge, color }) => (
-            <Link
-              key={to}
-              to={to}
-              className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-teal-500 hover:shadow-md transition space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${color}`}>
-                  <Icon className="w-5 h-5" />
+          {PLATFORM_MODULES.map(({ to, title, desc, icon: Icon, badge, color }) => {
+            const isLocked = to === "/doctor" && !isDoctor;
+            return (
+              <Link
+                key={to}
+                to={to}
+                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-teal-500 hover:shadow-md transition space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${color}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                      isLocked
+                        ? "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                    }`}
+                  >
+                    {isLocked ? "Doctor Only 🔒" : badge}
+                  </span>
                 </div>
-                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  {badge}
-                </span>
-              </div>
-              <div>
-                <h3 className="font-bold text-sm group-hover:text-teal-600 transition">{title}</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{desc}</p>
-              </div>
-            </Link>
-          ))}
+                <div>
+                  <h3 className="font-bold text-sm group-hover:text-teal-600 transition">{title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{desc}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

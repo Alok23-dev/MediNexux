@@ -33,6 +33,11 @@ router = APIRouter(prefix="/patients", tags=["Patients"])
 
 
 def _get_patient_for_user(db: Session, user: User) -> Patient:
+    if user.role in ("doctor", "admin"):
+        patient = db.query(Patient).first()
+        if not patient:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No patient profile found.")
+        return patient
     patient = db.query(Patient).filter(Patient.user_id == user.id).first()
     if not patient:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Patient profile not found.")
@@ -41,7 +46,7 @@ def _get_patient_for_user(db: Session, user: User) -> Patient:
 
 @router.get("/me/dashboard")
 def get_patient_dashboard(
-    current_user: User = Depends(require_roles("patient")),
+    current_user: User = Depends(require_roles("patient", "doctor", "admin")),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Return complete patient profile, medical history, prediction timeline, and doctor notes."""

@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import SplashOpener from "./components/SplashOpener";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -66,7 +66,35 @@ function DoctorRoute({ children }) {
   }
 
   if (!user || (user.role !== "doctor" && user.role !== "admin")) {
-    return <Navigate to="/doctor-login" replace />;
+    return (
+      <Layout>
+        <div className="max-w-lg mx-auto mt-12 rounded-2xl border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 p-8 text-center space-y-4 shadow-md">
+          <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center mx-auto font-extrabold text-xl">
+            🔒
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            Doctor Panel — Access Restricted
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Patient accounts cannot access the Doctor Panel. Only verified Doctors can view this section (and Doctors can access both Doctor &amp; Patient panels).
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Link
+              to="/doctor-login"
+              className="px-5 py-2.5 rounded-xl bg-[#0A4D9B] hover:bg-[#083D7D] text-white text-xs font-bold transition"
+            >
+              Sign In / Sign Up as Doctor
+            </Link>
+            <Link
+              to="/dashboard"
+              className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+            >
+              Back to Patient Panel
+            </Link>
+          </div>
+        </div>
+      </Layout>
+    );
   }
 
   return <Layout>{children}</Layout>;

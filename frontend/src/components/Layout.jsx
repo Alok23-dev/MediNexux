@@ -11,6 +11,7 @@ import {
   Home,
   Languages,
   LayoutDashboard,
+  Lock,
   LogIn,
   LogOut,
   MapPin,
@@ -51,8 +52,8 @@ export default function Layout({ children }) {
     {
       title: t.groups.portals,
       items: [
-        ...(!isDoctor ? [{ to: "/dashboard", label: t.nav.patient, icon: LayoutDashboard }] : []),
-        ...(isDoctor ? [{ to: "/doctor", label: t.nav.doctor, icon: Stethoscope }] : []),
+        { to: "/dashboard", label: t.nav.patient, icon: LayoutDashboard },
+        { to: "/doctor", label: t.nav.doctor, icon: Stethoscope, locked: !isDoctor },
       ],
     },
     {
@@ -96,20 +97,23 @@ export default function Layout({ children }) {
               <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 {group.title}
               </p>
-              {group.items.map(({ to, label, icon: Icon }) => (
+              {group.items.map(({ to, label, icon: Icon, locked }) => (
                 <NavLink
                   key={to}
                   to={to}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition ${
+                    `flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-medium transition ${
                       isActive
                         ? "bg-blue-50 text-[#0A4D9B] dark:bg-blue-950/60 dark:text-sky-300 font-semibold border-l-4 border-[#F43F5E]"
                         : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`
                   }
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  {label}
+                  <span className="flex items-center gap-3">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    {label}
+                  </span>
+                  {locked && <Lock className="w-3.5 h-3.5 text-rose-500 shrink-0" title="Doctor Login Required" />}
                 </NavLink>
               ))}
             </div>
