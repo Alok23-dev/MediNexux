@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import SplashOpener from "./components/SplashOpener";
@@ -8,6 +8,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import AIPortalPage from "./pages/AIPortalPage";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import AppointmentsPage from "./pages/AppointmentsPage";
+import AuthPage from "./pages/AuthPage";
 import DoctorDashboard from "./pages/DoctorDashboard";
 import HealthToolsPage from "./pages/HealthToolsPage";
 import HospitalPage from "./pages/HospitalPage";
@@ -22,18 +23,10 @@ function HomeLandingRoute({ onEnter }) {
   return <SplashOpener onEnter={onEnter} />;
 }
 
-function OpenRoute({ children, requiredRole }) {
-  const { user, loading, loginAsDemo } = useAuth();
-  const [switching, setSwitching] = useState(false);
+function OpenRoute({ children }) {
+  const { user, loading } = useAuth();
 
-  useEffect(() => {
-    if (!loading && requiredRole && user?.role !== requiredRole) {
-      setSwitching(true);
-      loginAsDemo(requiredRole).finally(() => setSwitching(false));
-    }
-  }, [loading, requiredRole, user?.role]);
-
-  if (loading || switching || (requiredRole && user?.role !== requiredRole)) {
+  if (loading) {
     return (
       <Layout>
         <div className="p-10 text-center space-y-2">
@@ -41,7 +34,7 @@ function OpenRoute({ children, requiredRole }) {
             Loading MedNexus Medical Portal...
           </p>
           <p className="text-xs text-slate-500">
-            First startup takes ~10–15 seconds. Connecting automatically...
+            Connecting to clinical server...
           </p>
         </div>
       </Layout>
@@ -61,120 +54,147 @@ function OpenRoute({ children, requiredRole }) {
   return <Layout>{children}</Layout>;
 }
 
+function DoctorRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <Layout>
+        <div className="p-10 text-center text-sm text-[#0A4D9B]">Verifying Doctor access...</div>
+      </Layout>
+    );
+  }
+
+  if (!user || (user.role !== "doctor" && user.role !== "admin")) {
+    return <Navigate to="/doctor-login" replace />;
+  }
+
+  return <Layout>{children}</Layout>;
+}
+
 function AppRoutes() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { loginAsDemo } = useAuth();
 
-  useEffect(() => {
-    if (location.pathname !== "/") {
+  React.useEffect(() => {
+    if (location.pathname !== "/" && location.pathname !== "/doctor-login") {
       navigate("/", { replace: true });
     }
   }, []);
 
-  const handleEnter = (targetPath = "/overview") => {
+  const handleEnter = async (targetPath = "/overview") => {
+    if (targetPath === "/dashboard") {
+      try {
+        await loginAsDemo("patient");
+      } catch {
+        // fallback handled by AuthContext
+      }
+    }
     navigate(targetPath);
   };
 
   return (
     <Routes>
       <Route path="/" element={<HomeLandingRoute onEnter={handleEnter} />} />
-              <Route path="/auth" element={<Navigate to="/" replace />} />
-              <Route
-                path="/overview"
-                element={
-                  <OpenRoute>
-                    <OverviewPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/predict"
-                element={
-                  <OpenRoute>
-                    <PredictPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/dashboard"
-                element={
-                  <OpenRoute requiredRole="patient">
-                    <PatientDashboard />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/doctor"
-                element={
-                  <OpenRoute requiredRole="doctor">
-                    <DoctorDashboard />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/analytics"
-                element={
-                  <OpenRoute>
-                    <AnalyticsPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/appointments"
-                element={
-                  <OpenRoute>
-                    <AppointmentsPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/lab-tests"
-                element={
-                  <OpenRoute>
-                    <LabTestsPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/pharmacy"
-                element={
-                  <OpenRoute>
-                    <PharmacyPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/hospital"
-                element={
-                  <OpenRoute>
-                    <HospitalPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/health-tools"
-                element={
-                  <OpenRoute>
-                    <HealthToolsPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/ai-portal"
-                element={
-                  <OpenRoute>
-                    <AIPortalPage />
-                  </OpenRoute>
-                }
-              />
-              <Route
-                path="/hospitals-near-me"
-                element={
-                  <OpenRoute>
-                    <NearbyHospitalsPage />
-                  </OpenRoute>
-                }
-              />
+      <Route path="/doctor-login" element={<AuthPage />} />
+      <Route path="/auth" element={<AuthPage />} />
+      <Route
+        path="/overview"
+        element={
+          <OpenRoute>
+            <OverviewPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/predict"
+        element={
+          <OpenRoute>
+            <PredictPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/dashboard"
+        element={
+          <OpenRoute>
+            <PatientDashboard />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/doctor"
+        element={
+          <DoctorRoute>
+            <DoctorDashboard />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/analytics"
+        element={
+          <OpenRoute>
+            <AnalyticsPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/appointments"
+        element={
+          <OpenRoute>
+            <AppointmentsPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/lab-tests"
+        element={
+          <OpenRoute>
+            <LabTestsPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/pharmacy"
+        element={
+          <OpenRoute>
+            <PharmacyPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/hospital"
+        element={
+          <OpenRoute>
+            <HospitalPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/health-tools"
+        element={
+          <OpenRoute>
+            <HealthToolsPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/ai-portal"
+        element={
+          <OpenRoute>
+            <AIPortalPage />
+          </OpenRoute>
+        }
+      />
+      <Route
+        path="/hospitals-near-me"
+        element={
+          <OpenRoute>
+            <NearbyHospitalsPage />
+          </OpenRoute>
+        }
+      />
       <Route path="/onboarding" element={<Navigate to="/dashboard" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

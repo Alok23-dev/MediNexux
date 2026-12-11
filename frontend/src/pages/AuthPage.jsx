@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Activity, ShieldCheck, Stethoscope, UserPlus } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, ShieldCheck, Stethoscope, UserPlus } from "lucide-react";
 import api from "../api/client";
+import { BrandLogo } from "../components/BrandLogo";
 import { useAuth } from "../context/AuthContext";
 
 export default function AuthPage() {
@@ -85,44 +86,42 @@ export default function AuthPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-4">
       <div className="w-full max-w-4xl grid md:grid-cols-2 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         {/* Left Hero */}
-        <div className="p-8 bg-gradient-to-br from-sky-600 to-cyan-700 text-white flex flex-col justify-between">
+        <div className="p-8 bg-gradient-to-br from-[#0A4D9B] to-[#2563EB] text-white flex flex-col justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-6">
-              <Activity className="w-3.5 h-3.5" />
-              BioBERT + Multimodal ML + SHAP/LIME
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-6">
+              <BrandLogo size={20} />
+              MEDNEXUS • Doctor Portal Access
             </div>
             <h1 className="text-2xl font-bold leading-snug">
-              Multi-Modal Health Risk &amp; Disease Prediction Engine
+              Doctor Clinical &amp; Patient Review Portal
             </h1>
-            <p className="mt-3 text-sm text-sky-100 leading-relaxed">
-              Analyze structured clinical biomarkers alongside unstructured symptoms and clinical notes across Diabetes, Heart Disease, Stroke, Liver, and Kidney modules with transparent SHAP &amp; LIME explainability.
+            <p className="mt-3 text-sm text-blue-100 leading-relaxed">
+              Sign in as a verified Doctor to inspect authorized patient records, review disease risk scores and SHAP/LIME explanations, and write clinical observations.
             </p>
           </div>
 
           <div className="mt-8 space-y-3">
-            <p className="text-xs uppercase tracking-wider text-sky-200 font-semibold">
-              1-Click Presentation Demo Access
+            <p className="text-xs uppercase tracking-wider text-blue-200 font-semibold">
+              1-Click Doctor Demo Access
             </p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={loading}
-                onClick={() => quickDemoLogin("patient")}
-                className="px-3.5 py-2 rounded-xl bg-white text-sky-700 hover:bg-sky-50 text-xs font-bold shadow-sm transition disabled:opacity-60"
-              >
-                Enter as Demo Patient
-              </button>
-              <button
-                type="button"
-                disabled={loading}
                 onClick={() => quickDemoLogin("doctor")}
-                className="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition disabled:opacity-60"
+                className="px-4 py-2.5 rounded-xl bg-[#F43F5E] hover:bg-[#E11D48] text-white text-xs font-bold shadow-sm transition disabled:opacity-60"
               >
                 Enter as Demo Doctor
               </button>
+              <Link
+                to="/dashboard"
+                className="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Back to Patient Portal
+              </Link>
             </div>
-            <p className="text-[11px] text-sky-100/80 pt-2">
-              Preliminary decision-support &amp; educational platform only. Not a substitute for medical diagnosis.
+            <p className="text-[11px] text-blue-100/80 pt-2">
+              Patient accounts cannot access the Doctor Portal.
             </p>
           </div>
         </div>

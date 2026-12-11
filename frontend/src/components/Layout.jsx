@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   Activity,
   BarChart3,
@@ -11,6 +11,8 @@ import {
   Home,
   Languages,
   LayoutDashboard,
+  LogIn,
+  LogOut,
   MapPin,
   Moon,
   Pill,
@@ -25,9 +27,16 @@ import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 
 export default function Layout({ children }) {
-  const { user } = useAuth();
+  const { user, loginAsDemo } = useAuth();
   const { dark, toggleTheme } = useTheme();
   const { lang, toggleLang, t } = useLanguage();
+  const navigate = useNavigate();
+  const isDoctor = user?.role === "doctor" || user?.role === "admin";
+
+  const handleDoctorLogout = async () => {
+    await loginAsDemo("patient");
+    navigate("/dashboard");
+  };
 
   const navGroups = [
     {
@@ -42,8 +51,8 @@ export default function Layout({ children }) {
     {
       title: t.groups.portals,
       items: [
-        { to: "/dashboard", label: t.nav.patient, icon: LayoutDashboard },
-        { to: "/doctor", label: t.nav.doctor, icon: Stethoscope },
+        ...(!isDoctor ? [{ to: "/dashboard", label: t.nav.patient, icon: LayoutDashboard }] : []),
+        ...(isDoctor ? [{ to: "/doctor", label: t.nav.doctor, icon: Stethoscope }] : []),
       ],
     },
     {
@@ -107,15 +116,32 @@ export default function Layout({ children }) {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
           <div className="rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 p-3">
             <p className="text-xs font-semibold truncate text-[#0A4D9B] dark:text-sky-200">
               {user?.full_name || "MedNexus Portal"}
             </p>
             <p className="text-[11px] text-blue-700 dark:text-sky-400 capitalize">
-              Active View: {user?.role || "patient"}
+              Role: {user?.role || "patient"}
             </p>
           </div>
+          {isDoctor ? (
+            <button
+              onClick={handleDoctorLogout}
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 transition"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Logout Doctor Panel
+            </button>
+          ) : (
+            <Link
+              to="/doctor-login"
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0A4D9B] hover:bg-[#083D7D] text-white transition"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              Doctor Login
+            </Link>
+          )}
         </div>
       </aside>
 

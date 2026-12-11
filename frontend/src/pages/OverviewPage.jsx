@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import api from "../api/client";
 import { BrandLogo } from "../components/BrandLogo";
+import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 
 const PIPELINE_STEPS = [
@@ -140,7 +141,14 @@ const PLATFORM_MODULES = [
 
 export default function OverviewPage() {
   const [diseases, setDiseases] = useState([]);
+  const { user } = useAuth();
   const { t } = useLanguage();
+  const isDoctor = user?.role === "doctor" || user?.role === "admin";
+  const visibleModules = PLATFORM_MODULES.filter((m) => {
+    if (m.to === "/doctor") return isDoctor;
+    if (m.to === "/dashboard") return !isDoctor;
+    return true;
+  });
 
   useEffect(() => {
     api
@@ -193,7 +201,7 @@ export default function OverviewPage() {
           </span>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PLATFORM_MODULES.map(({ to, title, desc, icon: Icon, badge, color }) => (
+          {visibleModules.map(({ to, title, desc, icon: Icon, badge, color }) => (
             <Link
               key={to}
               to={to}

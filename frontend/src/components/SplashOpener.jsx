@@ -45,7 +45,7 @@ export default function SplashOpener({ onEnter }) {
             <button onClick={() => onEnter("/dashboard")} className="hover:text-[#0A4D9B] transition">
               About Us
             </button>
-            <button onClick={() => onEnter("/doctor")} className="hover:text-[#0A4D9B] transition">
+            <button onClick={() => onEnter("/doctor-login")} className="hover:text-[#0A4D9B] transition">
               Our Doctor
             </button>
             <button onClick={() => onEnter("/appointments")} className="hover:text-[#0A4D9B] transition">
@@ -145,7 +145,7 @@ export default function SplashOpener({ onEnter }) {
           <button onClick={() => onEnter("/predict")} title="Disease Prediction" className="hover:scale-110 transition">
             <HeartPulse className="w-4 h-4" />
           </button>
-          <button onClick={() => onEnter("/doctor")} title="Our Doctors" className="hover:scale-110 transition">
+          <button onClick={() => onEnter("/doctor-login")} title="Doctor Login" className="hover:scale-110 transition">
             <Stethoscope className="w-4 h-4" />
           </button>
         </div>
